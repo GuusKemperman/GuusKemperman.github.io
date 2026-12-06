@@ -19,6 +19,11 @@
   details_link: "/blog/physics"
   thumbnail-img: /img/projects/y2/coral/bvh.gif
 
+- name: Animation
+  description: <strong>Optimised</strong> skeletal animation by baking animations, allowing thousands of animated enemies on screen at once.
+  details_link: "/blog/animation"
+  thumbnail-vid: /img/projects/y2/coral/AnimationThumbnail.mp4
+
 - name: Reflection System
   description: Created a system to represent both C++ and Visual Script classes through a unified interface.
   details_link: "/blog/runtime-reflection"

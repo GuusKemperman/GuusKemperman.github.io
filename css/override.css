@@ -587,3 +587,7 @@ img {
   }
 }
 
+/* Disable dragging of anything by default */
+* {
+  -webkit-user-drag: none;
+}

@@ -51,7 +51,7 @@
   num_artists: 10
   platforms: Windows
   duration: 10 Months
-  brief-description: Umbra Mortis is a 1-3 player coop FPS shooter made in Unreal Engine, where you fight hordes of zombies in the streets of Venice.
+  brief-description: Umbra Mortis is a 1-3 player coop FPS shooter made in Unreal Engine, where you fight hordes of zombies in the streets of Venice. Also includes a prototype for supporting thousands of procedurally animated spiders navigating a 3D environment.
   contribution: Multiplayer programming | Objectives system & Tools | Development Tools | Core gameplay systems
 
 - name: Lichgate

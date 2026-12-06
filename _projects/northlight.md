@@ -16,7 +16,7 @@ I joined Remedy Entertainment's core engine team in February 2026 as a Junior En
 
 # My Contributions
 
-- *[Lua Optimisations](#lua-optimisations)*: Stopped script loading from freezing the game by spreading it across frames, and made loading script components from disk 20x faster.
+- *[Lua Optimisations](#lua-optimisations)*: Stopped script loading from freezing the game by spreading it across frames, moved it off the ECS threads, and made loading script components from disk 20x faster.
 - *[World State](#world-state)*: Built the runtime side of the engine's new system for keeping the world in sync with the player's progress, including a custom expression language.
 - *[Stability & Quality](#stability--quality)*: Made live-editing scripts more reliable and added automated tests for the scripting systems.
 
@@ -25,6 +25,12 @@ I joined Remedy Entertainment's core engine team in February 2026 as a Junior En
 Northlight games run thousands of Lua scripts, and every one of them has to be loaded before it can do anything. Most of my optimisation work was driven by Control Resonant, where it helped bring a 240ms freeze when entering a new area down to at most 5ms. Along the way, loading script components from disk also became 20x faster.
 
 The full story is on the [Control Resonant page](/projects/control-resonant#seamless-area-transitions).
+
+**Loading off the ECS threads**
+
+Scripts used to be loaded on the ECS threads, the same threads that run the rest of the game. I moved this to a background thread, for every game on the engine. The difficulty was that scripts can call engine functions while loading, and many of those were never written to run alongside the ECS. Calling one of them could cause data races, which only show up once in a while and are very hard to track down.
+
+Engine functions can now be marked as thread-safe. When a script is compiled, a static analysis pass goes through its abstract syntax tree (AST) and warns if anything that runs during loading calls a function that isn't marked. That way the mistake is caught while the script is being written, instead of after the game crashes.
 
 # World State
 

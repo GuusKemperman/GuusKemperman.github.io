@@ -3,7 +3,7 @@ layout: project
 name: "RTS 3D"
 ---
 
-The goal of this project was to develop a game for the Raspberry Pi, to prepare us for console development. I gained experience in hardware rendering and OpenGL. More advanced topics, such as instancing, animations and procedural textures were used. I learned my way around ImGui and the Bullet Physics library. The terrain and forests are procedurally generated, with a basic level editor to tweak the parameters as needed. The entire gamestate can be serialized to a compressed file, to be loaded in again at a later time.
+The goal of this project was to develop a game for the Raspberry Pi, to prepare us for console development. It gave me experience in hardware rendering and OpenGL, along with more advanced topics such as instancing, animations and procedural textures. Along the way, I learned my way around ImGui and the Bullet Physics library. The terrain and forests are procedurally generated, with a basic level editor to tweak the parameters as needed. The entire gamestate can be serialized to a compressed file, to be loaded in again at a later time.
 
 # Features
 
@@ -16,25 +16,25 @@ The goal of this project was to develop a game for the Raspberry Pi, to prepare 
 
 # Cross Platform
 
-Working with the Raspberry Pi exclusively proved to be quite cumbersome, as everyday it took time to set up, the compilation time was incredibly slow, and it was tedious to record content. I decided to take an extra step beyond the requirements of this project and support a Windows build as well. 
+Working with the Raspberry Pi exclusively proved to be quite cumbersome, as everyday it took time to set up, the compilation time was incredibly slow, and it was tedious to record content. So I went a step beyond the requirements of this project and added a Windows build as well. 
 
-I used a few static libraries for input, graphics and physics, although I had never built a binary library myself. I learned how to build the necessary libraries on Windows.
+The project relied on a few static libraries for input, graphics and physics, and I had never built a binary library myself. Getting them to build on Windows taught me how.
 
-My primitive approach to cross-platform support was to have two seperate projects in a .sln file. It worked, but it's ofcourse tedious to maintain two seperate projects when adding/removing files. I learned the basics of cross-platform development, along with the knowledge of what to do different in future projects.
+My primitive approach to cross-platform support was to have two seperate projects in a .sln file. It worked, but it's ofcourse tedious to maintain two seperate projects when adding/removing files. Still, it taught me the basics of cross-platform development, and what to do different in future projects.
 
 The final result was a game that I could develop on Windows, and only deploy on the Pi when needed. This sped up development *tremendously*, compilation times dropped from 5–10 minutes on the Pi to around 30 seconds on PC!
 
 # OpenGL
 
-I was introduced to OpenGL this block and shader development.
+This block was my introduction to OpenGL and shader development.
 
-The Raspberry has an integrated graphics card, and is *incredibly* slow. To get anything to render at an acceptable speed, I had to optimise the rendering pipeline by using instancing and frustum culling. I implemented simple Phong rendering, along with different settings to account for the difference in capabilities on the Pi vs PC.
+The Raspberry has an integrated graphics card, and is *incredibly* slow. To get anything to render at an acceptable speed, I had to optimise the rendering pipeline by using instancing and frustum culling. On top of that came simple Phong rendering, along with different settings to account for the difference in capabilities on the Pi vs PC.
 
 | ![](/img/projects/y1/blockb/highres.png) | ![](/img/projects/y1/blockb/ressetting.png) | ![](/img/projects/y1/blockb/lowres.png) |
 |---|---|---|
 | Highest texture resolution | Menu for graphical settings | Lowest texture resolution |
 
-While animations are not strictly necesarry for a game like this, I wanted to learn how to render animated meshes. I followed [this tutorial](https://learnopengl.com/Guest-Articles/2020/Skeletal-Animation) to learn about skeletal animation. 
+While animations are not strictly necesarry for a game like this, I wanted to learn how to render animated meshes. [This tutorial](https://learnopengl.com/Guest-Articles/2020/Skeletal-Animation) was my starting point for skeletal animation. 
 
 {% include looping-video.html src="/img/projects/y1/blockb/dancing.mp4" %}
 
@@ -44,7 +44,7 @@ While dancing humanoids look fantastic, I ended up not using it in the final gam
 
 # Seamless Texture Repetition
 
-I achieved seamless tiling by sampling from multiple virtual texture variations, created through constant offsets, and smoothly blending between them. By using low-frequency procedural noise or lookup tables to drive the blending, this technique generates a filterable, non-repeating pattern with smooth transitions across regions.
+Seamless tiling is achieved by sampling from multiple virtual texture variations, created through constant offsets, and smoothly blending between them. By using low-frequency procedural noise or lookup tables to drive the blending, this technique generates a filterable, non-repeating pattern with smooth transitions across regions.
 
 | ![](/img/projects/y1/blockb/tiled.png) | ![](/img/projects/y1/blockb/tilemask.png) | ![](/img/projects/y1/blockb/nottiled.png) |
 |---|---|---|
@@ -64,9 +64,9 @@ While it worked great, it required the user to write OnSave/OnLoad functions for
 
 While file compression is in no way a priority for a game like this, it's something that I've wanted to take a stab at for a while. 
 
-I decided to use [a huffman tree](https://en.wikipedia.org/wiki/Huffman_coding) for this, a binary tree that takes individual bits and uses them to create the path from the root-node to the node with your information. This results in lossless compression, commonly recurring data that could be dozens of bytes long can now be represented with just a few bits. 
+My choice was [a huffman tree](https://en.wikipedia.org/wiki/Huffman_coding) for this, a binary tree that takes individual bits and uses them to create the path from the root-node to the node with your information. This results in lossless compression, commonly recurring data that could be dozens of bytes long can now be represented with just a few bits. 
 
-I wanted to learn how to implement custom containers. I created a [header-only dynamic_bitset](https://github.com/GuusKemperman/RTS3D/blob/main/DynamicBitset.h) container where you could easily manipulate individual bits. Unlike std::bitset, each boolean takes up exactly 1/8th of a byte, and unlike std::vector\<bool>, I can access both the individual bits, aswell as the entire byte-buffer. I've learned how to make custom iterators for easier usage, for which I implemented custom reference types to reference the individual bits. 
+It was also a chance to learn how to implement custom containers, so I created a [header-only dynamic_bitset](https://github.com/GuusKemperman/RTS3D/blob/main/DynamicBitset.h) container where you could easily manipulate individual bits. Unlike std::bitset, each boolean takes up exactly 1/8th of a byte, and unlike std::vector\<bool>, I can access both the individual bits, aswell as the entire byte-buffer. I've learned how to make custom iterators for easier usage, for which I implemented custom reference types to reference the individual bits. 
 
 Once the dynamic_bitset was in place, I was able to create a [templated header-only huffman-tree](https://github.com/GuusKemperman/RTS3D/blob/main/HuffmanTree.h). The save file went from 7683KB to 2879KB, almost three times smaller!
 
@@ -76,9 +76,9 @@ This game has a large focus on procedural generation. The terrain in the above i
 
 ![](/img/projects/y1/blockb/ProceduralTerrainEditor.png)
 
-For the procedural generation of units, I create a random combination of bodies and turrets. I have three bodies, a flying plane, a large tank, and a tiny tank. Each body contains properties such as max health, movement speed, and 'nodes' containing information about how turrets could be placed. The plane for example has three slots that are slightly angled downwards, and the large tank increases the size of whichever turret you assign to it. This creates slight variations in the available units:
+Units are generated by randomly combining bodies and turrets. There are three bodies, a flying plane, a large tank, and a tiny tank. Each body contains properties such as max health, movement speed, and 'nodes' containing information about how turrets could be placed. The plane for example has three slots that are slightly angled downwards, and the large tank increases the size of whichever turret you assign to it. This creates slight variations in the available units:
 
 ![](/img/projects/y1/blockb/ProceduralUnits.png)
 
-I designed the turret's and unit's behavior to be completely independent of one another, which allows each unit to have a variable number of turrets.
+The turret's and unit's behavior are designed to be completely independent of one another, which allows each unit to have a variable number of turrets.
 

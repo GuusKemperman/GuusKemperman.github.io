@@ -115,7 +115,7 @@ A class in C\++ is *mostly* just a buffer, with different offsets representing d
 
 ![](/img/projects/y2/coral/PlayerLayout.png)
 
-I used the same principle to represent fictional types. To, for example, construct an instance of a fictional type, I allocate a buffer large enough to hold all the member fields (taking into account padding requirements), and construct each member field in place at increasingly higher offsets.
+Fictional types are represented using the same principle. To, for example, construct an instance of a fictional type, I allocate a buffer large enough to hold all the member fields (taking into account padding requirements), and construct each member field in place at increasingly higher offsets.
 
 ## Conclusion
 

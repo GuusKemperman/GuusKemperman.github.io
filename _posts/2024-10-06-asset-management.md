@@ -6,7 +6,7 @@ tags: Coral
 ---
 
 
-I spent a lot of time on the content pipeline, the importing, editing and loading of assets.
+A lot of my time went into the content pipeline, the importing, editing and loading of assets.
 
 ## Importer pipeline
 
@@ -20,15 +20,15 @@ The importing produces ```.asset``` files, containing the asset in binary format
 
 ## Editing pipeline
 
-I have created a universal system for editing assets at runtime.
+Assets can be edited at runtime through a universal system I created.
 
 ![](/img/projects/y2/coral/ContentEditing.png)
 
-I made sure that the user is not live-editing the original instance of the asset, as it could be dangerous to work on assets that are referenced throughout the engine. Instead, the user works on a copy of the original asset. The changes are only applied to the original asset when saving. This is why I made sure when designing the API for the AssetManager to only distribute immutable handles to assets; if you want to edit an asset, you will have to go through the proper channels.
+The user is never live-editing the original instance of the asset, as it could be dangerous to work on assets that are referenced throughout the engine. Instead, the user works on a copy of the original asset. The changes are only applied to the original asset when saving. This is why I made sure when designing the API for the AssetManager to only distribute immutable handles to assets; if you want to edit an asset, you will have to go through the proper channels.
 
-Our engine supports an **undo** feature for all edits, for all assets. I implemented this by periodically saving the asset to memory to check for changes, and restoring the asset to that state when requested.
+Our engine supports an **undo** feature for all edits, for all assets. It works by periodically saving the asset to memory to check for changes, and restoring the asset to that state when requested.
 
-I wanted to make editing assets at runtime be *just* as safe as asset files changing while the engine is closed. When finally saving an asset to a file, the editor does a soft restart behind the scenes. All the changes present in each AssetEditor are carried over, to ensure your progress does not get erased and the user is still able to undo their actions. 
+Editing assets at runtime should be *just* as safe as asset files changing while the engine is closed. When finally saving an asset to a file, the editor does a soft restart behind the scenes. All the changes present in each AssetEditor are carried over, to ensure your progress does not get erased and the user is still able to undo their actions. 
 
 ## Moving and Renaming
 

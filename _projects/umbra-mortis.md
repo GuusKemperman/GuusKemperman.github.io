@@ -35,7 +35,7 @@ In the early days of prototyping our game, I added a feature for supporting thou
   <div style="flex: 1; text-align: center;">
     <div style="position: relative; width: 100%; padding-top: 56.25%; /* 16:9 Aspect Ratio */ overflow: hidden;">
       <video autoplay loop muted playsinline style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
-        <source src="/img/projects/y2/lichgate/Singleagent.mp4" type="video/mp4">
+        <source src="/img/projects/y2/lichgate/SingleSpider.mp4" type="video/mp4">
       </video>
     </div>
     <p style="margin-top: 8px; font-size: 1rem; color: #555;">A single agent using the flowfield to move along any nearby surface towards the target.</p>
@@ -44,10 +44,10 @@ In the early days of prototyping our game, I added a feature for supporting thou
   <!-- Second Video with Caption -->
   <div style="flex: 1; text-align: center;">
     <div style="position: relative; width: 100%; padding-top: 56.25%; /* 16:9 Aspect Ratio */ overflow: hidden;" onclick="this.querySelector('img').style.filter='none'; this.querySelector('span').style.display='none';">
-      <img src="/img/projects/y2/lichgate/FinalagentsInBucket.gif" alt="agents" style="filter: blur(10px); position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+      <img src="/img/projects/y2/lichgate/FinalSpidersInBucket.gif" alt="Spiders" style="filter: blur(10px); position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
       <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; background: rgba(0, 0, 0, 0.7); padding: 5px 10px; border-radius: 5px; font-size: 1.2rem; text-align: center;">⚠️ Arachnophobia Warning: Click to view</span>
     </div>
-    <p style="margin-top: 8px; font-size: 1rem; color: #555;">A swarm of agents, climbing along walls and on eachother to reach the target.</p>
+    <p style="margin-top: 8px; font-size: 1rem; color: #555;">A swarm of spiders, climbing along walls and on eachother to reach the target.</p>
   </div>
 </div>
 

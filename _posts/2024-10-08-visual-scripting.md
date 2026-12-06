@@ -5,11 +5,11 @@ date: 2024-11-05
 tags: Coral
 ---
 
-I spent around ten weeks on implementing visual scripting. I aimed to replicate the functionality and workflow of Blueprints, to make gameplay programming accessible to non-technical designers. 
+I spent around ten weeks on implementing visual scripting. The aim was to replicate the functionality and workflow of Blueprints, to make gameplay programming accessible to non-technical designers. 
 
 ## What can this tool do?
 
-I ensured that you can write a game entirely using C++, entirely using scripts or a mix of both. This allows programmers to develop complicated or computationally expensive gameplay elements, while designers can prototype and rapidly iterate using the scripting tool. 
+You can write a game entirely using C++, entirely using scripts or a mix of both. This allows programmers to develop complicated or computationally expensive gameplay elements, while designers can prototype and rapidly iterate using the scripting tool. 
 
 The visual scripting enabled designers to implement player movement and the *many* abilities featured in Lichgate, all without needing assistance of programmers. 
 
@@ -25,7 +25,7 @@ Scripts can be added as components to entities. To achieve this, I [made some mo
 
 **C++ Bindings**
 
-I made the API for exposing C++ to scripting as simple as could be, using the [runtime reflection](/blog/runtime-reflection) system I'd written earlier. And of course, scripts can always interact and communicate with other scripts.
+Thanks to the [runtime reflection](/blog/runtime-reflection) system I'd written earlier, the API for exposing C++ to scripting is as simple as could be. And of course, scripts can always interact and communicate with other scripts.
 
 ```cpp
 type.AddField(&Player::Health, "Health")
@@ -41,17 +41,17 @@ You can also go the other way; call and access script functions and fields from 
 
 ## Editor
 
-I designed the workflow and the editor to be similar to Unreal Blueprints. I used the [Node Editor in ImGui](https://github.com/thedmd/imgui-node-editor) library as a starting point.
+I designed the workflow and the editor to be similar to Unreal Blueprints, using the [Node Editor in ImGui](https://github.com/thedmd/imgui-node-editor) library as a starting point.
 
 **Context aware search**
 
-I created a responsive and context aware search bar, greatly improving ease of use and development speed. The searching happens fully **asynchronously**. Options that are picked more frequently, or options that make more sense given the existing function, are ranked higher. 
+The search bar is responsive and context aware, greatly improving ease of use and development speed. The searching happens fully **asynchronously**. Options that are picked more frequently, or options that make more sense given the existing function, are ranked higher. 
 
 {% include looping-video.html src="/img/projects/y2/coral/ScriptEditor.mp4" %}
 
 **Shortcuts**
 
-I included useful shortcuts; nodes can be copied and pasted, allowing for rapid refactoring and expansion of your scripts. Every action can be undone/redone. Reroute nodes can be used to clean up your scripts
+The editor has useful shortcuts; nodes can be copied and pasted, allowing for rapid refactoring and expansion of your scripts. Every action can be undone/redone. Reroute nodes can be used to clean up your scripts
 
 ![](/img/projects/y2/coral/W6_CopyCutPasteDuplicateUndo.gif)
 
@@ -80,6 +80,6 @@ The full implementation can be found here:
 
 **Graph traversal**
 
-For traversing the graph, I follow the execution links (the white lines), which indicate the order to execute nodes in. The output of these executed nodes are stored directly on a stack. Variables stored in this stack can be passed on to future nodes that need to be executed. 
+To traverse the graph, the interpreter follows the execution links (the white lines), which indicate the order to execute nodes in. The output of these executed nodes are stored directly on a stack. Variables stored in this stack can be passed on to future nodes that need to be executed. 
 
 Pure nodes, nodes without an execution link, are executed whenever its output is required for another node. Because pure nodes do not modify the state of the world or engine, their results are cached; no need to call that function again until we run an impure node and the state of the world or engine changes.

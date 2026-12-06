@@ -11,7 +11,7 @@ I created the utility AI system for Coral Engine. The system was used to create 
 
 ## Implementation
 
-I wanted to make it easy for programmers and designers to develop AI states. I needed an interface for calling the appropriate functions, for which I used the event system I created earlier. Each state is a different component that can be added to an entity.
+I wanted to make it easy for programmers and designers to develop AI states. For calling the appropriate functions, the event system I created earlier provided the interface. Each state is a different component that can be added to an entity.
 
 [//]: # (TODO: Link to event system)
 
@@ -40,7 +40,7 @@ Since the states are implemented as components, our level editor can be used to 
 
 [//]: # (TODO: Link to level editor)
 
-I focused on **reusing existing systems** to implement the utility AI system; the event system, visual scripting and the level editor. The utility AI system took minimal resources to implement.
+The focus was on **reusing existing systems** to implement the utility AI system; the event system, visual scripting and the level editor. The utility AI system took minimal resources to implement.
 
 ## Optimising Evaluation
 

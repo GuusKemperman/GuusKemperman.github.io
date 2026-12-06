@@ -38,7 +38,7 @@ I added components that designers could attach to existing objects, so they coul
 
 **Custom expression language**
 
-Each of these components stored a condition that decided when it applied, such as `quest_open and not quest_done`. To run these conditions, I wrote a small compiler and bytecode interpreter. I chose this over existing languages for four reasons:
+Each of these components stored a condition that decided when it applied, such as `quest_open and not quest_done`. To run these conditions, I wrote a small compiler and bytecode interpreter. A custom language won out over existing ones for four reasons:
 
 - **Speed:** the system had to scale to at least 5,000 objects. These conditions loaded faster than the previous rule-based system, ran about **2x** faster than the same conditions in Lua, and about **30%** faster than an existing in-house expression language.
 - **Simplicity:** conditions should be readable at a glance. Complex logic stayed in Lua; conditions only combined a few facts.

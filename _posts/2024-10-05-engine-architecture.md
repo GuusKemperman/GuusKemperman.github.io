@@ -5,7 +5,7 @@ date: 2024-11-05
 tags: Coral
 ---
 
-I have iterated many times on the engine architecture before reaching a 'stable' point that could be built upon. I have personally designed the majority of Coral Engine's architecture, and would like to share a glimpse of the final product.
+The engine architecture went through many iterations before reaching a 'stable' point that could be built upon. I have personally designed the majority of Coral Engine's architecture, and would like to share a glimpse of the final product.
 
 ## Ownership
 
@@ -13,7 +13,7 @@ I have iterated many times on the engine architecture before reaching a 'stable'
 
 There is a clear separation of concerns embedded in the architecture of this engine. There are three types of systems; EngineSubsystems, EditorSystems, and regular systems present in the ECS. They own their own resources to fullfill their own responsibilities with minimum communication between them.
 
-Each regular system in the ECS works in isolation from the other ECS systems. I specifically did not expose a function to get a pointer to a system inside the registry to encourage this separation. 
+Each regular system in the ECS works in isolation from the other ECS systems. To encourage this separation, I specifically did not expose a function to get a pointer to a system inside the registry. 
 
 The same applies to editor systems; A level editor does not know or interact in any way with a prefab editor, or another level editor.
 
@@ -48,7 +48,7 @@ In other cases, we achieved a similar effect by having a baseclass serve as a pl
 
 ## Engine & Game seperation
 
-I was responsible for separating the engine and the game. The game is a separate project from the engine; The engine is compiled into a static library, and the game links against the engine and compiles into an .exe. 
+Separating the engine and the game was my responsibility. The game is a separate project from the engine; The engine is compiled into a static library, and the game links against the engine and compiles into an .exe. 
 
 I've learned an important lesson on managing a large quantity of platforms and configurations: I've used property sheets to avoid repetition. While this took a while to set up, it has made the project easier to configure.
 

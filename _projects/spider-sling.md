@@ -3,9 +3,9 @@ layout: project
 name: "Spider Sling"
 ---
 
-I was inspired by the game Webbed for my current idea. You play as a spider to swing around an infinite world, with a rising platform. This forces the player to constantly swing to higher ground. To further hinder the player, there are fireflies attacking them with flaming projectiles. The player can defend themselves with a deadly laser fired from their eyes.
+The idea was inspired by the game Webbed. You play as a spider to swing around an infinite world, with a rising platform. This forces the player to constantly swing to higher ground. To further hinder the player, there are fireflies attacking them with flaming projectiles. The player can defend themselves with a deadly laser fired from their eyes.
 
-The focus of this project was on creating and optimising **2D raytracing**. In the end, I was able to easily render a world with hundred of thousands of objects. The bulk of the rendering work through **OpenGl's compute shaders**. This turned out to be a great success, I was able to report something new that I'd learned almost every week. I learned my way around new tools such as **RenderDoc**.
+The focus of this project was on creating and optimising **2D raytracing**. In the end, I was able to easily render a world with hundred of thousands of objects. The bulk of the rendering work through **OpenGl's compute shaders**. This turned out to be a great success, I was able to report something new that I'd learned almost every week, and along the way I learned my way around new tools such as **RenderDoc**.
 
 # Features
 
@@ -26,11 +26,11 @@ The game was made in my own framework, whose selling feature is the 2D raytracin
 
 ## Shadow grid
 
-Raytracing is *slow*, because you have to do traces for each pixel. Or do we? I want to share one of the interesting methods I've used to optimise the raytracing.
+Raytracing is *slow*, because you have to do traces for each pixel. Or do we? Here is one of the interesting methods I've used to optimise the raytracing.
 
 Imagine you have a small square on the screen, and you check if each corner of that square has a direct line of sight to the light. If all the corners can 'see' the light, it is likely the whole square will be lit, and similarly, if none of the corners can 'see' the light, the square is most likely fully occluded; we don't have to do any raytracing. Only if the results from each corner are different is the square partially occluded will we have to perform raytracing for each pixel in the square.
 
-I implemented a shadow-grid, which recursively divides the screen up into squares; 
+My shadow-grid recursively divides the screen up into squares; 
 
 - Fully lit squares require no raytracing but still need to be lit based on the distance to the light.
 - Fully occluded squares are fully inside the umbra are discarded completely, since they would be completely black anyway.
@@ -61,7 +61,7 @@ This optimisation was definitely a tradeoff, as it has one major downside. You c
 
 # Editor
 
-I wanted to take a break from lighting for a bit and decided spending some time on creating an editor.
+To take a break from lighting for a bit, I decided to spend some time on creating an editor.
 
 ![](/img/projects/y1/blockc/Editor.gif) 
 
@@ -76,7 +76,7 @@ Features:
 
 Performance absolutely tanked when there were many occluders on screen. The BVH was meant to solve this.
 
-I followed [Jacco's BVH series](https://jacco.ompf2.com/2022/04/13/how-to-build-a-bvh-part-1-basics/) on how to implement the BVH. There were some key differences between the guide and what I required; the guide is 3D, and only supports triangles, while I hope to support three different 2D shapes. To keep the cache happy and the data aligned, I needed a node size of 32 bytes. Luckily, this just about fits it we are clever with how we store data. I keep track of the amount of AABBs and Circles, but extrapolate the number of Polygons based on the number of total objects. This way I can use the mTotalNumOfObjects != 0 as an indicator that this node is a leaf.
+[Jacco's BVH series](https://jacco.ompf2.com/2022/04/13/how-to-build-a-bvh-part-1-basics/) was my guide on how to implement the BVH. There were some key differences between the guide and what I required; the guide is 3D, and only supports triangles, while I hope to support three different 2D shapes. To keep the cache happy and the data aligned, I needed a node size of 32 bytes. Luckily, this just about fits it we are clever with how we store data. I keep track of the amount of AABBs and Circles, but extrapolate the number of Polygons based on the number of total objects. This way I can use the mTotalNumOfObjects != 0 as an indicator that this node is a leaf.
 
 ```cpp
 struct Node

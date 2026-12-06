@@ -20,7 +20,7 @@ The behaviour behind each individual unit is relatively simple. The underlying s
 
 ![First real battle](/img/projects/y1/blocka/Week 5 - First real battle_Segment_0_gif.gif)
 
-I support several unit types, with different ground troops and flying vehicles. Each unit type can be defined in a config file, making the system incredibly easy to extend with new unit types.
+There are several unit types, with different ground troops and flying vehicles. Each unit type can be defined in a config file, making the system incredibly easy to extend with new unit types.
 
 ```plaintext
 entity {
@@ -40,7 +40,7 @@ entity {
 }
 ```
 
-Besides individual behaviour, AI can also work together and form groups. I am incredibly happy with the movement system, a system that took several iterations to get right. I implemented autonomous steering behavior, which ended up looking really natural. Their movement inside a formation also works really well, even with different types of units.
+Besides individual behaviour, AI can also work together and form groups. I am incredibly happy with the movement system, a system that took several iterations to get right. The autonomous steering behavior ended up looking really natural. Their movement inside a formation also works really well, even with different types of units.
 
 ![Previews and rotation](/img/projects/y1/blocka/Week 5 - Previews and rotations_Segment_1_gif.gif)
 
@@ -70,7 +70,7 @@ The layout of a canvas was not hardcoded, but could instead be loaded from a con
 
 # Physics
 
-This was the first time I was faced with the sheer overhead of handling thousands of colliders. A brute-force approach scales horrible, and I directed my focus towards implementing my first acceleration structure. I researched several possibilities, and ended up implementing a quad-tree.
+This was the first time I was faced with the sheer overhead of handling thousands of colliders. A brute-force approach scales horrible, so I directed my focus towards implementing my first acceleration structure. After researching several possibilities, I ended up implementing a quad-tree.
 
 ![Quad trees](/img/projects/y1/blocka/Week 3 - Quad trees_Segment_0_gif.gif)
 
@@ -80,13 +80,13 @@ A benefit from having a software renderer is that you work closely with the actu
 
 ![Pixel Perfect Collision](/img/projects/y1/blocka/Week 4 - Pixel collision_gif.gif)
 
-I essentially draw both sprites to a local buffer. If one sprite is drawing to a pixel that has already been drawn before, you have found an overlap. To make these collisions more efficient, I first use a quadtree and simple box collisions to see if pixel-perfect is even needed.
+Both sprites are essentially drawn to a local buffer. If one sprite is drawing to a pixel that has already been drawn before, you have found an overlap. To make these collisions more efficient, a quadtree and simple box collisions first check if pixel-perfect is even needed.
 
 The game is still able to run at more than one hundred fps with a thousand units on screen. While I know there are still a lot of optimisations I could make for the next block, the performance between my intake assignment and this project has improved so much that I would consider the performance an achievement already.
 
 # Editor
 
-I noticed I was spending a *lot* of time manually typing in the tile-types for each map. I investigated possible tools I could use to speed up development, and ended up using Tiled as a level-editor.
+Manually typing in the tile-types for each map was taking up a *lot* of my time. After looking into possible tools to speed up development, I ended up using Tiled as a level-editor.
 
 ![Using Tiled](/img/projects/y1/blocka/Week 4 - Using Tiled_Segment_0_gif.gif)
 

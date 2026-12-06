@@ -5,11 +5,11 @@ date: 2024-11-05
 tags: Coral
 ---
 
-I have regularly optimised Coral Engine throughout the year. I tracked some optimisations I made to the visual scripting interpreter over the course of one week.
+I have regularly optimised Coral Engine throughout the year. Over the course of one week, I tracked some optimisations I made to the visual scripting interpreter.
 
 ## Workflow
 
-I created a small tool for benchmarks. It runs the level for 1 real-world minute and measures the average delta time. Each benchmark ran with various amounts of enemies. This allowed me to accurately and consistently measure the result of my optimisations. After each change, I ran the benchmark to confirm it had a positive effect. I use Visual Studio's profiler to determine the most problematic areas.
+Benchmarks were done with a small tool I created. It runs the level for 1 real-world minute and measures the average delta time. Each benchmark ran with various amounts of enemies. This allowed me to accurately and consistently measure the result of my optimisations. After each change, I ran the benchmark to confirm it had a positive effect. To determine the most problematic areas, I use Visual Studio's profiler.
 
 ## Benchmark
 
@@ -34,7 +34,7 @@ Standard deviation (Ns): How dispersed the delta time is in relation to the mean
 
 ![](/img/projects/y2/coral/W7_ProfilingFuncDetails.png)
 
-I analyze the overview to figure out which functions require the most optimisation. I thoroughly examine the function calls that took up the highest total CPU time to figure out which lines require the most optimizing, and if there is any low-hanging fruit that can be easily optimised.
+The overview shows which functions require the most optimisation. From there, I thoroughly examine the function calls that took up the highest total CPU time to figure out which lines require the most optimizing, and if there is any low-hanging fruit that can be easily optimised.
 
 ## std::vector in a hot-loop
 
@@ -173,7 +173,7 @@ A lot of time was spent on constructing/destructing POD types, (such as integers
 
 **After**
 
-Rather than addressing the symptom, which is that a lot of time is spent in constructing and resolving overloads, I decided to address the root of the problem; that the constructors and destructors are being called at all. The fastest code is code that does not run. I now keep track of which types are plain old data.
+Rather than addressing the symptom, which is that a lot of time is spent in constructing and resolving overloads, I decided to address the root of the problem; that the constructors and destructors are being called at all. The fastest code is code that does not run. The engine now keeps track of which types are plain old data.
 
 ```cpp
 #define NUM_OF_BITS_FOR_SIZE 14
@@ -234,7 +234,7 @@ When executing a node, I had to look up the address of the function to call each
 
 **After**
 
-I now only look up the address once during the compilation stage.
+The address is now only looked up once, during the compilation stage.
 
 **Final result: 35.57% faster**
 
@@ -251,7 +251,7 @@ I now only look up the address once during the compilation stage.
 
 The total performance improvement was 718.87%, achieved over the course of two days.
 
-I went from O(N) to O(1), which allows for the execution of much larger functions. 
+Going from O(N) to O(1) allows for the execution of much larger functions. 
 
 The tool is designed for simple prototyping and gameplay, yet the scripts were still executed at 50fps when faced with 10'000 enemies.
 
